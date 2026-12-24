@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-export const alt = 'Wiki Table Downloader — turn any Wikipedia table into CSV, XLSX or JSON';
+export const alt = 'Wiki Table Downloader — turn any Wikipedia page into CSV, XLSX or JSON';
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -14,46 +14,43 @@ export default function OpenGraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: 'linear-gradient(135deg, #0f766e 0%, #10312c 100%)',
-          padding: 64,
+          backgroundColor: '#f6f4ef',
+          padding: 72,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <span
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: 10,
-              background: 'rgba(255,255,255,0.12)',
-              border: '1px solid rgba(255,255,255,0.25)',
-              borderRadius: 999,
-              padding: '8px 18px',
-              fontSize: 22,
-              color: '#f0fdfa',
+              gap: 12,
+              fontFamily: 'Georgia, serif',
+              fontSize: 26,
               fontWeight: 600,
+              color: '#23262b',
             }}
           >
-            Free · No sign-up · No database
+            Wiki Table Downloader
           </span>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 920 }}>
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
-              fontSize: 72,
-              fontWeight: 800,
-              color: '#ffffff',
-              lineHeight: 1.08,
-              letterSpacing: -1.5,
+              fontFamily: 'Georgia, serif',
+              fontSize: 64,
+              fontWeight: 600,
+              color: '#23262b',
+              lineHeight: 1.1,
             }}
           >
             <div>Wikipedia tables,</div>
-            <div>downloaded in one click.</div>
+            <div>clean and ready to download.</div>
           </div>
-          <div style={{ fontSize: 30, color: '#b8e5da', fontWeight: 500 }}>
-            Paste any Wikipedia URL - export clean CSV, XLSX or JSON files.
+          <div style={{ fontSize: 28, color: '#666b73', fontWeight: 400 }}>
+            Paste any Wikipedia page URL — export every table as CSV, Excel or JSON.
           </div>
         </div>
 
@@ -63,19 +60,19 @@ export default function OpenGraphImage() {
               <span
                 key={f}
                 style={{
-                  border: '1.5px solid rgba(255,255,255,0.35)',
-                  color: '#f0fdfa',
+                  border: '1.5px solid #d3cec2',
+                  color: '#23262b',
                   fontSize: 24,
-                  fontWeight: 700,
-                  borderRadius: 12,
-                  padding: '8px 20px',
+                  fontWeight: 500,
+                  borderRadius: 10,
+                  padding: '8px 22px',
                 }}
               >
                 {f}
               </span>
             ))}
           </div>
-          <div style={{ fontSize: 24, color: 'rgba(255,255,255,0.85)', fontWeight: 600 }}>
+          <div style={{ fontSize: 20, color: '#9ba0a7', fontFamily: 'monospace' }}>
             wikitablesdownload.vercel.app
           </div>
         </div>
