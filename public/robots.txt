@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wikitablesdowload.vercel.app/sitemap.xml
+Sitemap: https://wikitablesdownload.vercel.app/sitemap.xml
