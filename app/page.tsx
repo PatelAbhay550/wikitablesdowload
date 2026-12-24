@@ -15,7 +15,7 @@ const jsonLd = {
     {
       '@type': 'WebApplication',
       name: 'Wiki Table Downloader',
-      url: 'https://wikitablesdowload.vercel.app',
+      url: 'https://wikitablesdownload.vercel.app',
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'Any',
       description:
@@ -23,7 +23,7 @@ const jsonLd = {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       featureList: [
         'CSV / XLSX / JSON export',
-        'Handles rowspan and colspan merged cells',
+        'Handles merged cells',
         'Supports all Wikipedia languages',
         'No sign-up, no database',
       ],
@@ -36,7 +36,7 @@ const jsonLd = {
           name: 'Is Wiki Table Downloader free?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes — completely free. No sign-up, no downloads required and no database. The server only parses Wikipedia HTML and returns JSON.',
+            text: 'Yes — completely free. No sign-up, nothing to install and nothing is stored. Tables are pulled straight from Wikipedia the moment you ask.',
           },
         },
         {
@@ -44,7 +44,7 @@ const jsonLd = {
           name: 'Which Wikipedia sites are supported?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Any language edition — en.wikipedia.org, fr.wikipedia.org, de.wikipedia.org, hi.wikipedia.org and so on. Paste any *.wikipedia.org/wiki/... URL.',
+            text: 'Any language edition — English, French, German, Hindi and so on. Paste any Wikipedia page link and you are good to go.',
           },
         },
         {
@@ -52,7 +52,7 @@ const jsonLd = {
           name: 'How does it handle merged cells?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Tables using rowspan or colspan are expanded into a uniform grid before download, so your CSV, XLSX or JSON rows always line up correctly.',
+            text: 'If one cell spans several rows or columns, it is repeated across all of them before download, so your rows always line up correctly.',
           },
         },
         {
@@ -60,7 +60,7 @@ const jsonLd = {
           name: 'Is my data stored anywhere?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'No. Nothing is stored in a database and there is no analytics. Lookups are cached for one hour at the edge to keep the tool fast and friendly to Wikimedia servers.',
+            text: 'No — nothing is stored and there is no tracking. Popular pages are kept handy for up to an hour so repeat lookups stay instant.',
           },
         },
       ],
@@ -81,9 +81,8 @@ export default function Home() {
             downloaded in one click.
           </h1>
           <p className="sub">
-            Paste any Wikipedia page URL — we extract every <code>.wikitable</code>, handle messy{' '}
-            <code>rowspan</code>/<code>colspan</code> merges, and hand you clean CSV, Excel or JSON
-            files right in your browser.
+            Paste any Wikipedia page URL — we pull out every table, fix messy merged cells, and hand
+            you clean CSV, Excel or JSON files right in your browser.
           </p>
         </section>
 
@@ -98,27 +97,27 @@ export default function Home() {
               </span>
               <h3>Paste a link</h3>
               <p>
-                Any <code>*.wikipedia.org/wiki/…</code> URL works, in any language — or just type a
-                page title.
+                Any Wikipedia page works — from any language — or just type a page title. That's it.
               </p>
             </article>
             <article className="step">
               <span className="step-icon">
                 <FiServer aria-hidden />
               </span>
-              <h3>We parse server-side</h3>
+              <h3>We tidy it up</h3>
               <p>
-                The MediaWiki API returns clean HTML; Cheerio expands merged cells into a uniform
-                grid.
+                Merged cells are filled in and clutter like citations is removed, so every row lines
+                up perfectly.
               </p>
             </article>
             <article className="step">
               <span className="step-icon">
                 <FiDownloadCloud aria-hidden />
               </span>
-              <h3>Export in your browser</h3>
+              <h3>Download in one click</h3>
               <p>
-                SheetJS builds the files locally — the server only ever returns JSON text.
+                Your files are built right on your device — nothing is uploaded, saved or stored.
+                CSV, Excel or JSON, instantly.
               </p>
             </article>
           </div>
@@ -129,36 +128,36 @@ export default function Home() {
           <details>
             <summary>Is Wiki Table Downloader free?</summary>
             <p>
-              Yes — completely free. No sign-up, no downloads required and no database. The server
-              only parses Wikipedia HTML and returns JSON.
+              Yes — completely free. No sign-up, nothing to install and nothing is stored. Tables
+              are pulled straight from Wikipedia the moment you ask.
             </p>
           </details>
           <details>
             <summary>Which Wikipedia sites are supported?</summary>
             <p>
-              Any language edition — en.wikipedia.org, fr.wikipedia.org, de.wikipedia.org,
-              hi.wikipedia.org and so on. Paste any <code>*.wikipedia.org/wiki/…</code> URL.
+              Any language edition — English, French, German, Hindi and so on. Paste any Wikipedia
+              page link and you are good to go.
             </p>
           </details>
           <details>
             <summary>How does it handle merged cells?</summary>
             <p>
-              Tables using <code>rowspan</code> or <code>colspan</code> are expanded into a uniform
-              grid before download, so your CSV, XLSX or JSON rows always line up correctly.
+              If one cell spans several rows or columns, it is repeated across all of them before
+              download, so your rows always line up correctly.
             </p>
           </details>
           <details>
             <summary>Is my data stored anywhere?</summary>
             <p>
-              No. Nothing is stored in a database and there is no analytics. Lookups are cached for
-              one hour at the edge to keep the tool fast and friendly to Wikimedia servers.
+              No — nothing is stored and there is no tracking. Popular pages are kept handy for up
+              to an hour so repeat lookups stay instant.
             </p>
           </details>
         </section>
 
         <footer className="footer-note">
-          Fetches are cached for 1 hour and Wikimedia requests use a descriptive User-Agent · No
-          analytics, nothing stored.
+          No accounts · No tracking · Nothing stored — popular pages are cached for an hour to keep
+          things fast.
         </footer>
       </div>
     </main>
