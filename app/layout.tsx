@@ -12,7 +12,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://wikitablesdowload.vercel.app'),
+  metadataBase: new URL('https://wikitablesdownload.vercel.app'),
   title: {
     default: 'Wiki Table Downloader — Turn any Wikipedia table into CSV, XLSX or JSON',
     template: '%s · Wiki Table Downloader',
