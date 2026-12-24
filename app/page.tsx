@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import { FiDownloadCloud, FiLink, FiServer } from 'react-icons/fi';
+import { FiArrowRight, FiDownloadCloud, FiLink, FiServer, FiTable } from 'react-icons/fi';
 import TableDownloader from '@/components/TableDownloader';
 
 export const metadata: Metadata = {
-  title: 'Wikipedia Table Downloader — CSV, XLSX & JSON export',
+  title: 'Wikipedia Table Downloader — CSV, Excel & JSON export',
   description:
-    'Paste any Wikipedia URL and download every data table instantly as CSV, Excel (XLSX) or JSON. Free, zero sign-up, no database.',
+    'Paste any Wikipedia page URL and download every table as clean CSV, Excel (XLSX) or JSON. Free, no sign-up, works in your browser.',
   alternates: { canonical: '/' },
 };
 
@@ -22,10 +22,10 @@ const jsonLd = {
         'Free online tool that extracts every table from a Wikipedia page and exports them as CSV, Excel (XLSX) or JSON files without sign-up.',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       featureList: [
-        'CSV / XLSX / JSON export',
-        'Handles merged cells',
-        'Supports all Wikipedia languages',
-        'No sign-up, no database',
+        'CSV, Excel and JSON export',
+        'Merged cells handled automatically',
+        'Every Wikipedia language supported',
+        'No sign-up, nothing to install',
       ],
     },
     {
@@ -72,24 +72,48 @@ export default function Home() {
   return (
     <main className="page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <header className="site-header">
+        <a className="wordmark" href="#tool">
+          <FiTable aria-hidden />
+          Wiki Table Downloader
+        </a>
+        <div className="header-right">
+          <nav className="nav-links" aria-label="Primary">
+            <a className="nav-link" href="#how">
+              How it works
+            </a>
+            <a className="nav-link" href="#faq">
+              FAQ
+            </a>
+          </nav>
+          <a className="btn btn-sm" href="#tool">
+            Open tool
+          </a>
+        </div>
+      </header>
+
       <div className="container">
         <section className="hero">
-          <span className="badge">Free · No sign-up · No database</span>
-          <h1>
-            Wikipedia tables,
-            <br />
-            downloaded in one click.
-          </h1>
-          <p className="sub">
-            Paste any Wikipedia page URL — we pull out every table, fix messy merged cells, and hand
-            you clean CSV, Excel or JSON files right in your browser.
-          </p>
+          <div className="hero-copy">
+            <h1>Wikipedia tables, clean and ready to download.</h1>
+            <p className="sub">
+              Paste any Wikipedia page URL — every table comes out tidy, and you can take it as CSV,
+              Excel or JSON. No sign-up, nothing to install.
+            </p>
+            <div className="hero-ctas">
+              <a className="btn btn-primary" href="#tool">
+                Extract tables
+                <FiArrowRight aria-hidden />
+              </a>
+            </div>
+            <p className="hero-meta">Free · No sign-up · Works in your browser</p>
+          </div>
+          <TableDownloader />
         </section>
 
-        <TableDownloader />
-
-        <section className="how" aria-label="How it works">
-          <h2>How it works</h2>
+        <section className="how" id="how" aria-label="How it works">
+          <p className="section-kicker">How it works</p>
+          <h2>Three steps, one click.</h2>
           <div className="steps">
             <article className="step">
               <span className="step-icon">
@@ -123,7 +147,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="faq" aria-label="Frequently asked questions">
+        <section className="faq" id="faq" aria-label="Frequently asked questions">
+          <p className="section-kicker">FAQ</p>
           <h2>Frequently asked questions</h2>
           <details>
             <summary>Is Wiki Table Downloader free?</summary>
@@ -156,8 +181,8 @@ export default function Home() {
         </section>
 
         <footer className="footer-note">
-          No accounts · No tracking · Nothing stored — popular pages are cached for an hour to keep
-          things fast.
+          <span className="brand">Wiki Table Downloader</span>
+          <span className="footer-meta">Tables pulled straight from Wikipedia · Nothing stored</span>
         </footer>
       </div>
     </main>
