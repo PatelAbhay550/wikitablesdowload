@@ -4,6 +4,8 @@ Turn any Wikipedia **data table** into a clean **CSV, Excel (XLSX) or JSON** fil
 
 Built with **Next.js (App Router) + Cheerio + SheetJS**, so it runs happily on Vercel's free tier: the server fetches and parses, the browser generates the files.
 
+Live demo: **https://wikitablesdownload.vercel.app**
+
 ## ✨ Features
 
 - 🕸️ **Any language** — works with every `*.wikipedia.org` subdomain (`en`, `fr`, `hi`, `de`, …)
@@ -102,7 +104,7 @@ The server **never generates files** — it returns JSON text only, which keeps 
 Quick test:
 
 ```bash
-curl -s -X POST https://<your-app>.vercel.app/api/extract \
+curl -s -X POST https://wikitablesdownload.vercel.app/api/extract \
   -H 'Content-Type: application/json' \
   -d '{"url":"https://en.wikipedia.org/wiki/FIFA_World_Cup"}' | jq '.tables | length'
 ```
