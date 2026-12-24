@@ -209,12 +209,12 @@ export default function TableDownloader() {
         <Toggle
           checked={opts.expandCells}
           onChange={(v) => setOpts((o) => ({ ...o, expandCells: v }))}
-          label="Expand merged cells (rowspan/colspan)"
+          label="Fill in merged cells"
         />
         <Toggle
           checked={opts.firstRowHeader}
           onChange={(v) => setOpts((o) => ({ ...o, firstRowHeader: v }))}
-          label="First row as header (JSON keys)"
+          label="First row as column names"
         />
       </div>
 
@@ -234,7 +234,7 @@ export default function TableDownloader() {
       {loading && (
         <div className="loading-card" aria-busy="true">
           <FiLoader className="icon-spin" aria-hidden />
-          <p>Fetching &amp; parsing tables from Wikipedia…</p>
+          <p>Fetching tables from Wikipedia…</p>
         </div>
       )}
 
@@ -375,7 +375,7 @@ function PreviewTable({
               <tr key={r}>
                 {row.map((cell, i) => (
                   <td key={i} title={cell}>
-                    {cell}
+                    {cell || '—'}
                   </td>
                 ))}
               </tr>
@@ -387,9 +387,14 @@ function PreviewTable({
         <button
           type="button"
           className="scroll-hint"
-          onClick={() => scrollRef.current?.scrollBy({ left: 420, behavior: 'smooth' })}
+          onClick={() =>
+            scrollRef.current?.scrollTo({
+              left: scrollRef.current.scrollWidth,
+              behavior: 'smooth',
+            })
+          }
         >
-          <FiArrowRight aria-hidden /> More columns
+          More columns <FiArrowRight aria-hidden />
         </button>
       )}
     </div>
@@ -408,7 +413,7 @@ function Toggle({
   return (
     <label className="toggle">
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
-      <span className="track" aria-hidden>
+      <span className="track">
         <span className="knob" />
       </span>
       <span className="toggle-label">{label}</span>
