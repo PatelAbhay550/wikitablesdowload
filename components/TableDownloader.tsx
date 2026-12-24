@@ -1,7 +1,19 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import * as XLSX from 'xlsx';
+import {
+  FiAlertTriangle,
+  FiArrowRight,
+  FiCheck,
+  FiCode,
+  FiCopy,
+  FiFile,
+  FiFileText,
+  FiLoader,
+  FiRefreshCw,
+  FiSearch,
+} from 'react-icons/fi';
 
 interface TableData {
   index: number;
@@ -158,7 +170,15 @@ export default function TableDownloader() {
           disabled={loading}
         />
         <button type="submit" className="btn btn-primary" disabled={loading || !input.trim()}>
-          {loading ? <span className="spinner" aria-hidden /> : 'Extract tables'}
+          {loading ? (
+            <>
+              <FiLoader className="icon-spin" aria-hidden /> Extracting…
+            </>
+          ) : (
+            <>
+              <FiSearch aria-hidden /> Extract tables
+            </>
+          )}
         </button>
       </form>
 
@@ -198,16 +218,22 @@ export default function TableDownloader() {
         />
       </div>
 
-      {refreshing && <p className="refreshing">⟳ Refreshing tables…</p>}
+      {refreshing && (
+        <p className="refreshing">
+          <FiRefreshCw className="icon-spin" aria-hidden /> Refreshing tables…
+        </p>
+      )}
+
       {error && (
         <div className="error-banner" role="alert">
-          {error}
+          <FiAlertTriangle aria-hidden />
+          <span>{error}</span>
         </div>
       )}
 
       {loading && (
         <div className="loading-card" aria-busy="true">
-          <span className="spinner" aria-hidden />
+          <FiLoader className="icon-spin" aria-hidden />
           <p>Fetching &amp; parsing tables from Wikipedia…</p>
         </div>
       )}
@@ -224,8 +250,10 @@ export default function TableDownloader() {
           {result.tables.map((table) => {
             const filename = `${slugify(result.title)}-${slugify(table.caption)}`.slice(0, 100);
             const start = opts.firstRowHeader && table.rows.length ? 1 : 0;
-            const preview = table.rows.slice(start, start + PREVIEW_ROWS);
+            const header = start === 1 ? table.rows[0] : null;
+            const body = table.rows.slice(start, start + PREVIEW_ROWS);
             const cols = table.rows.reduce((max, row) => Math.max(max, row.length), 0);
+            const sticky = cols > 4;
             const copyKey = `tsv-${table.index}`;
 
             return (
@@ -242,19 +270,19 @@ export default function TableDownloader() {
                       className="btn btn-sm"
                       onClick={() => downloadTable(table.rows, filename, 'csv', opts.firstRowHeader)}
                     >
-                      CSV
+                      <FiFileText aria-hidden /> CSV
                     </button>
                     <button
                       className="btn btn-sm"
                       onClick={() => downloadTable(table.rows, filename, 'xlsx', opts.firstRowHeader)}
                     >
-                      XLSX
+                      <FiFile aria-hidden /> XLSX
                     </button>
                     <button
                       className="btn btn-sm"
                       onClick={() => downloadTable(table.rows, filename, 'json', opts.firstRowHeader)}
                     >
-                      JSON
+                      <FiCode aria-hidden /> JSON
                     </button>
                     <button
                       className={`btn btn-sm${copied === copyKey ? ' copied' : ''}`}
@@ -264,48 +292,105 @@ export default function TableDownloader() {
                         setTimeout(() => setCopied(null), 1600);
                       }}
                     >
-                      {copied === copyKey ? '✓ Copied' : 'Copy TSV'}
+                      {copied === copyKey ? (
+                        <>
+                          <FiCheck aria-hidden /> Copied
+                        </>
+                      ) : (
+                        <>
+                          <FiCopy aria-hidden /> Copy TSV
+                        </>
+                      )}
                     </button>
                   </div>
                 </div>
 
-                <div className="table-scroll">
-                  <table>
-                    {start === 1 && (
-                      <thead>
-                        <tr>
-                          {table.rows[0].map((cell, i) => (
-                            <th key={i} title={cell}>
-                              {cell || '—'}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                    )}
-                    <tbody>
-                      {preview.map((row, r) => (
-                        <tr key={r}>
-                          {row.map((cell, i) => (
-                            <td key={i} title={cell}>
-                              {cell}
-                            </td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                <PreviewTable header={header} body={body} sticky={sticky} />
 
-                {table.rows.length > start + PREVIEW_ROWS && (
+                {table.rows.length > body.length + (header ? 1 : 0) && (
                   <p className="truncate-note">
-                    Showing the first {preview.length} of {table.rows.length - start} body rows — the
-                    download contains all of them.
+                    Showing the first {body.length} of {table.rows.length - (header ? 1 : 0)} body
+                    rows — the download contains all of them.
                   </p>
                 )}
               </section>
             );
           })}
         </div>
+      )}
+    </div>
+  );
+}
+
+function PreviewTable({
+  header,
+  body,
+  sticky,
+}: {
+  header: string[] | null;
+  body: string[][];
+  sticky: boolean;
+}) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScroll, setCanScroll] = useState(false);
+  const [atEnd, setAtEnd] = useState(false);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const check = () => {
+      const overflow = el.scrollWidth - el.clientWidth > 4;
+      setCanScroll(overflow);
+      setAtEnd(!overflow || el.scrollLeft >= el.scrollWidth - el.clientWidth - 12);
+    };
+    check();
+    el.addEventListener('scroll', check, { passive: true });
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener('scroll', check);
+      ro.disconnect();
+    };
+  }, [body]);
+
+  return (
+    <div
+      className={`table-scroll-wrap${sticky ? ' sticky-first' : ''}${canScroll ? ' can-scroll' : ''}${atEnd ? ' at-end' : ''}`}
+    >
+      <div className="table-scroll" ref={scrollRef} tabIndex={0} aria-label="Table preview">
+        <table>
+          {header && (
+            <thead>
+              <tr>
+                {header.map((cell, i) => (
+                  <th key={i} scope="col" title={cell}>
+                    {cell || '—'}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+          )}
+          <tbody>
+            {body.map((row, r) => (
+              <tr key={r}>
+                {row.map((cell, i) => (
+                  <td key={i} title={cell}>
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {canScroll && !atEnd && (
+        <button
+          type="button"
+          className="scroll-hint"
+          onClick={() => scrollRef.current?.scrollBy({ left: 420, behavior: 'smooth' })}
+        >
+          <FiArrowRight aria-hidden /> More columns
+        </button>
       )}
     </div>
   );
