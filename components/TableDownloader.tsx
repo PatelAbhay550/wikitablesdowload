@@ -159,13 +159,13 @@ export default function TableDownloader() {
   const tableCount = result?.tables.length ?? 0;
 
   return (
-    <div className="tool">
+    <div className="tool" id="tool">
       <form className="search-form" onSubmit={handleSubmit}>
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Paste a Wikipedia URL… e.g. https://en.wikipedia.org/wiki/List_of_countries_by_population"
+          placeholder="Paste a Wikipedia page URL"
           aria-label="Wikipedia page URL"
           disabled={loading}
         />
@@ -242,7 +242,7 @@ export default function TableDownloader() {
         <div className="results">
           <div className="results-head">
             <h2>{result.title}</h2>
-            <span className="count">
+            <span className="count-meta">
               {tableCount} table{tableCount === 1 ? '' : 's'}
             </span>
           </div>
@@ -259,10 +259,13 @@ export default function TableDownloader() {
             return (
               <section className="table-card" key={table.index}>
                 <div className="table-head">
-                  <div className="table-meta">
-                    <h3>{table.caption}</h3>
-                    <p>
-                      {table.rows.length} rows × {cols} columns
+                  <div>
+                    <h3 className="table-title">
+                      <span className="table-no">Table {table.index + 1}</span>
+                      {table.caption}
+                    </h3>
+                    <p className="table-meta">
+                      {table.rows.length} rows · {cols} columns
                     </p>
                   </div>
                   <div className="actions">
@@ -322,6 +325,26 @@ export default function TableDownloader() {
   );
 }
 
+function Toggle({
+  checked,
+  onChange,
+  label,
+}: {
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  label: string;
+}) {
+  return (
+    <label className="toggle">
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <span className="track">
+        <span className="knob" />
+      </span>
+      <span className="toggle-label">{label}</span>
+    </label>
+  );
+}
+
 function PreviewTable({
   header,
   body,
@@ -362,8 +385,14 @@ function PreviewTable({
           {header && (
             <thead>
               <tr>
+                <th className="row-num" aria-hidden />
                 {header.map((cell, i) => (
-                  <th key={i} scope="col" title={cell}>
+                  <th
+                    key={i}
+                    scope="col"
+                    className={sticky && i === 0 ? 'sticky-col' : undefined}
+                    title={cell}
+                  >
                     {cell || '—'}
                   </th>
                 ))}
@@ -373,8 +402,15 @@ function PreviewTable({
           <tbody>
             {body.map((row, r) => (
               <tr key={r}>
+                <td className="row-num" aria-hidden>
+                  {r + 1}
+                </td>
                 {row.map((cell, i) => (
-                  <td key={i} title={cell}>
+                  <td
+                    key={i}
+                    className={sticky && i === 0 ? 'sticky-col' : undefined}
+                    title={cell}
+                  >
                     {cell || '—'}
                   </td>
                 ))}
@@ -387,36 +423,12 @@ function PreviewTable({
         <button
           type="button"
           className="scroll-hint"
-          onClick={() =>
-            scrollRef.current?.scrollTo({
-              left: scrollRef.current.scrollWidth,
-              behavior: 'smooth',
-            })
-          }
+          onClick={() => scrollRef.current?.scrollTo({ left: scrollRef.current.scrollWidth, behavior: 'smooth' })}
         >
-          More columns <FiArrowRight aria-hidden />
+          More columns
+          <FiArrowRight aria-hidden />
         </button>
       )}
     </div>
-  );
-}
-
-function Toggle({
-  checked,
-  onChange,
-  label,
-}: {
-  checked: boolean;
-  onChange: (v: boolean) => void;
-  label: string;
-}) {
-  return (
-    <label className="toggle">
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
-      <span className="track">
-        <span className="knob" />
-      </span>
-      <span className="toggle-label">{label}</span>
-    </label>
   );
 }

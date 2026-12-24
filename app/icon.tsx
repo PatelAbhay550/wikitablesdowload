@@ -12,26 +12,27 @@ export default function Icon() {
           height: '100%',
           display: 'flex',
           flexDirection: 'column',
-          backgroundColor: '#0f766e',
+          backgroundColor: '#f6f4ef',
           borderRadius: 14,
-          padding: 10,
-          gap: 4,
+          border: '1px solid #e4e0d7',
+          padding: 12,
+          gap: 5,
         }}
       >
         {/* header row */}
-        <div style={{ display: 'flex', flexDirection: 'row', gap: 4, flex: '0 0 26%' }}>
-          <div style={{ flex: 1, backgroundColor: '#ffffff', borderRadius: 3, opacity: 0.95 }} />
-          <div style={{ flex: 1, backgroundColor: '#ffffff', borderRadius: 3, opacity: 0.95 }} />
-          <div style={{ flex: 1, backgroundColor: '#ffffff', borderRadius: 3, opacity: 0.95 }} />
+        <div style={{ display: 'flex', flexDirection: 'row', gap: 5, flex: '0 0 24%' }}>
+          <div style={{ flex: 1, backgroundColor: '#24547e', borderRadius: 3 }} />
+          <div style={{ flex: 1, backgroundColor: '#24547e', borderRadius: 3 }} />
+          <div style={{ flex: 1, backgroundColor: '#24547e', borderRadius: 3 }} />
         </div>
         {[0, 1, 2].map((i) => (
           <div
             key={i}
-            style={{ display: 'flex', flexDirection: 'row', gap: 4, flex: '1 1 0%' }}
+            style={{ display: 'flex', flexDirection: 'row', gap: 5, flex: '1 1 0%' }}
           >
-            <div style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.55)', borderRadius: 3 }} />
-            <div style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.55)', borderRadius: 3 }} />
-            <div style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.55)', borderRadius: 3 }} />
+            <div style={{ flex: 1, backgroundColor: 'rgba(36, 84, 126, 0.35)', borderRadius: 3 }} />
+            <div style={{ flex: 1, backgroundColor: 'rgba(36, 84, 126, 0.3)', borderRadius: 3 }} />
+            <div style={{ flex: 1, backgroundColor: 'rgba(36, 84, 126, 0.35)', borderRadius: 3 }} />
           </div>
         ))}
       </div>

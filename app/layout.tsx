@@ -1,26 +1,27 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { Inter } from 'next/font/google';
+import { Inter, Source_Serif_4 } from 'next/font/google';
 import './globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const serif = Source_Serif_4({ subsets: ['latin'], variable: '--font-serif' });
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0f766e',
+  themeColor: '#f6f4ef',
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://wikitablesdownload.vercel.app'),
   title: {
-    default: 'Wiki Table Downloader — Turn any Wikipedia table into CSV, XLSX or JSON',
+    default: 'Wiki Table Downloader — Turn any Wikipedia page into CSV, Excel or JSON',
     template: '%s · Wiki Table Downloader',
   },
   description:
-    'Free Wikipedia table downloader. Paste any Wikipedia URL and export every wikitable as CSV, Excel (XLSX) or JSON in one click. No sign-up, no database, merges rowspan/colspan cells.',
+    'Paste any Wikipedia page URL and download every table as clean CSV, Excel (XLSX) or JSON. Free, no sign-up, works in your browser.',
   applicationName: 'Wiki Table Downloader',
-  category: 'Developer Tools',
+  category: 'Reference Tools',
   keywords: [
     'wikipedia table downloader',
     'wikipedia to csv',
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body className={inter.variable}>{children}</body>
+      <body className={`${inter.variable} ${serif.variable}`}>{children}</body>
     </html>
   );
 }
