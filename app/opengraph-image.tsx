@@ -38,7 +38,17 @@ export default function OpenGraphImage() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          <div style={{ fontSize: 72, fontWeight: 800, color: '#ffffff', lineHeight: 1.08, letterSpacing: -1.5 }}>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              fontSize: 72,
+              fontWeight: 800,
+              color: '#ffffff',
+              lineHeight: 1.08,
+              letterSpacing: -1.5,
+            }}
+          >
             <div>Wikipedia tables,</div>
             <div>downloaded in one click.</div>
           </div>
