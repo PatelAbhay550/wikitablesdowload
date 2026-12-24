@@ -1,5 +1,6 @@
 import { load } from 'cheerio';
-import type { CheerioAPI, Element } from 'cheerio';
+import type { CheerioAPI } from 'cheerio';
+import type { Element } from 'domhandler';
 
 export interface ExtractedTable {
   index: number;
