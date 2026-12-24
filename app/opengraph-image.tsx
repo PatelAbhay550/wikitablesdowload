@@ -66,7 +66,7 @@ export default function OpenGraphImage() {
             ))}
           </div>
           <div style={{ fontSize: 24, color: 'rgba(255,255,255,0.85)', fontWeight: 600 }}>
-            wikitablesdowload.vercel.app
+            wikitablesdownload.vercel.app
           </div>
         </div>
       </div>
