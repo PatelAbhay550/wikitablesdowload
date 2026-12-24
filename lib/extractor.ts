@@ -20,7 +20,7 @@ export interface ExtractOptions {
 
 export const USER_AGENT =
   process.env.WIKI_USER_AGENT ??
-  'WikiTableDownloader/1.0 (https://github.com/PatelAbhay550/wikitablesdowload; contact via GitHub issues)';
+  'WikiTableDownloader/1.0 (https://github.com/PatelAbhay550/wikitablesdownload; contact via GitHub issues)';
 
 /**
  * Accepts a full wikipedia.org URL ("https://fr.wikipedia.org/wiki/Paris")
