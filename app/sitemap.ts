@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next';
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://wikitablesdowload.vercel.app/',
+      url: 'https://wikitablesdownload.vercel.app/',
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1,
