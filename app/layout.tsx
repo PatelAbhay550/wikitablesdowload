@@ -35,6 +35,9 @@ export const metadata: Metadata = {
   ],
   creator: 'Abhay Patel',
   authors: [{ name: 'Abhay Patel' }],
+  verification: {
+    google: '7-6j7haeyJWEhikD2wtLIv8Ei8tdX7VOIO3amkGNYdo',
+  },
   robots: {
     index: true,
     follow: true,
